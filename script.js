@@ -4,124 +4,27 @@ const SOURCES = [
   { url: 'https://hw-proxy.gibadullinismail.workers.dev/?url=', encode: true }
 ];
 
-// МАКСИМАЛЬНО ПОДРОБНАЯ БАЗА ЗНАНИЙ (ОЧИЩЕНА ОТ ССЫЛОК)
 const LOOT_MAP = {
-  'SHIP': {
-    title: '🚢 Таинственный корабль',
-    desc: 'Серверный ивент, где игроки открывают бочки в трюме корабля, используя отмычки у капитана. Чем выше редкость корабля, тем быстрее капитан спавнит отмычки и тем лучше лут.',
-    loot: [
-      'Пиратский клад (открывается 4 Уникальными отмычками) — наиболее ценные награды',
-      'Различные ценные предметы и ресурсы из бочек (зависит от редкости отмычки)',
-      'Сами отмычки (Обычная, Редкая, Секретная, Уникальная) — можно сейвить и продавать на аукционе'
-    ],
-    tips: 'Секретная отмычка имеет случайную редкость, которую узнаешь только открыв бочку. Отмычки можно копить и открывать, когда онлайн высокий — это не зависит от онлайна.',
-    details: 'Редкости корабля: Обычный, Зажиточный, Роскошный. Пиратский клад находится в задней части корабля.'
-  },
-  'CARGO': {
-    title: '📦 Таинственный груз',
-    desc: 'Груз падает с неба в виде шалкеров. Игроки борются за них, чтобы забрать ценные ресурсы. Ценность лута напрямую зависит от типа груза.',
-    loot: [
-      'Мирный: базовые ресурсы (PvP отключено в радиусе, отмеченном синими блоками)',
-      'Взрывной: средний лут, но при открытии происходит взрыв, наносящий урон и отбрасывающий',
-      'Смертельный: наиболее редкие и ценные предметы, но хранилища находятся в яме, выход только через паркур'
-    ],
-    tips: 'Лутать груз только в зачарованной броне и с большим запасом золотых яблок. Вокруг спавнятся блоки лавы и магмы. У вас есть 10 секунд, чтобы забрать лут первым.',
-    details: 'Тип груза влияет на риск. Смертельный — самый прибыльный, но и самый опасный.'
-  },
-  'FLOWER': {
-    title: '🌸 Цветочная поляна',
-    desc: 'Локация с большим деревом в центре, где периодически появляются специальные цветы. Для сбора требуются особые ножницы, которые выдает NPC на ивенте.',
-    loot: [
-      'Случайные ценные предметы из пула ивента',
-      'Ресурсы',
-      'Особые награды (зависит от фазы ивента)'
-    ],
-    tips: 'Обычные инструменты не работают с ивентовыми цветами. Каждый собранный цветок дает случайную награду из пула ценных предметов.',
-    details: 'Цветы появляются через случайные интервалы. Количество и типы цветов варьируются.'
-  },
-  'CONTAINER': {
-    title: '🗃️ Контейнер',
-    desc: 'Структура в мире, представляющая собой шалкеровый ящик с механикой работы контейнера из /container. Можно купить личный контейнер, который откроете только вы.',
-    loot: [
-      'Кастомные предметы',
-      'Редкие ресурсы',
-      'Игровая валюта (монеты, сапфиры, коины)',
-      'Взрывчатые вещества (C4, динамит)',
-      'Зачарованные предметы'
-    ],
-    tips: 'С каждым днем вайпа лут в контейнерах становится лучше. Можно купить личный контейнер на сайте сервера и открыть через /container.',
-    details: 'Альтернативное открытие контейнеров доступно каждому игроку.'
-  },
-  'MINE': {
-    title: '⛏️ Смертельная шахта',
-    desc: 'Область в земле, доверху заполненная блоками обсидиана, плачущего обсидиана и древних обломков. Ломая эти блоки, вы получаете ценный лут.',
-    loot: [
-      'Ценные ресурсы за блоки',
-      'Древние обломки (маленький шанс)',
-      'Возможны негативные эффекты'
-    ],
-    tips: 'Будьте осторожны: при вскапывании кирка перемещается в другой слот инвентаря. На ивенте запрещены Эндер-жемчуг и плоды хоруса.',
-    details: 'Отличный способ разбогатеть, но с риском для жизни.'
-  },
-  'PACKAGE': {
-    title: '📦 Посылка',
-    desc: 'Награда за время вашего онлайна (включая AFK). Чем дольше играете, тем чаще получаете посылки. Можно накопить и открыть в любой момент.',
-    loot: [
-      '1 уровень (всем): обычные предметы',
-      '2 уровень (от доната Ultra): улучшенный лут',
-      '3 уровень (от доната Platinum): редкие предметы',
-      'Аирдроп: лучший лут (сохраняется после вайпа)'
-    ],
-    tips: 'После появления сундука у вас есть 10 секунд, чтобы забрать лут только вам. Если никто не открыл сундук за 5 минут, он исчезает, а лут выпадает на землю.',
-    details: 'Накопленные обычные посылки сбрасываются каждый вайп, а аирдропы сохраняются.'
-  },
-  'TYPO': {
-    title: '🧪 Опытный Тыпо',
-    desc: 'Собирай пузырьки опыта, следуя за NPC по имени Тыпо. Человек с пузырьком в радиусе 15 блоков каждую секунду получает 5 очков опыта. Если пузырьков 2 — 10 очков, 3 — 15 и т.д.',
-    loot: [
-      'Опыт (до 275 уровней при соло-фарме)',
-      'Сундук с ценным лутом после исчезновения Тыпо'
-    ],
-    tips: 'Лутать опыт в невидимости не получится — игрок подсвечивается. Время существования ивента — 25-45 минут.',
-    details: 'Количество опыта не зависит от онлайна. Пузырьки нельзя сейвить (в отличие от отмычек).'
-  },
-  'TREASURE': {
-    title: '💰 Сокровищница',
-    desc: 'Особая структура, где блок региона охраняет сундуки с ценным лутом. Для доступа нужно уничтожить блок привата динамитом (Якорь — С4 или Разрывной волной, Магнетит — любым динамитом).',
-    loot: [
-      'Редкие материалы',
-      'Кастомные предметы',
-      'Сферы и талисманы',
-      'Взрывчатые вещества'
-    ],
-    tips: 'Сокровищницы генерируются случайно по миру. Ищи с помощью специального компаса. Лут не зависит от онлайна.',
-    details: 'Существует 8+ видов сокровищниц. Чем сложнее вскрытие, тем ценнее содержимое.'
-  },
-  'CUBE': {
-    title: '🎲 Кубик (Таинственный куб)',
-    desc: 'Редкое событие, при котором на сервере появляется легендарный куб. При его активации или разрушении выпадают ценные награды.',
-    loot: [
-      'Легендарные предметы',
-      'Случайные ценные награды',
-      'Тыковки (во время Хэллоуинского вайпа)'
-    ],
-    tips: 'Если увидел куб — беги к нему первым, за него часто идут ожесточенные бои.',
-    details: 'Точный список лута не раскрывается администрацией, но он относится к категории легендарных.'
-  }
+  'SHIP': { title: '🚢 Таинственный корабль', desc: 'Игроки открывают бочки в трюме, используя отмычки у капитана.', loot: ['Отмычки', 'Пиратский клад', 'Ресурсы'], tips: 'Секретная отмычка имеет случайную редкость.', details: 'Редкости: Обычный, Зажиточный, Роскошный.' },
+  'CARGO': { title: '📦 Таинственный груз', desc: 'Груз падает с неба в виде шалкеров.', loot: ['Мирный', 'Взрывной', 'Смертельный'], tips: 'Лутать только в броне.', details: 'Смертельный — самый прибыльный.' },
+  'FLOWER': { title: '🌸 Цветочная поляна', desc: 'Локация, где появляются цветы. Нужны ножницы.', loot: ['Ценные предметы', 'Ресурсы'], tips: 'Ножницы выдает NPC.', details: 'Цветы появляются случайно.' },
+  'CONTAINER': { title: '🗃️ Контейнер', desc: 'Шалкеровый ящик (/container).', loot: ['Предметы', 'Ресурсы', 'Валюта'], tips: 'Можно купить личный.', details: 'Лут улучшается каждый день.' },
+  'MINE': { title: '⛏️ Смертельная шахта', desc: 'Область с обсидианом и обломками.', loot: ['Ресурсы', 'Обломки'], tips: 'Кирка перемещается.', details: 'Запрещен эндер-жемчуг.' },
+  'PACKAGE': { title: '📦 Посылка', desc: 'Награда за онлайн.', loot: ['1 уровень', '2 уровень', '3 уровень', 'Аирдроп'], tips: '10 секунд на лутание.', details: 'Обычные сбрасываются.' },
+  'TYPO': { title: '🧪 Опытный Тыпо', desc: 'Собирай пузырьки.', loot: ['Опыт', 'Сундук'], tips: 'В невидимости не работает.', details: 'Длится 25-45 минут.' },
+  'TREASURE': { title: '💰 Сокровищница', desc: 'Структура с сундуками.', loot: ['Материалы', 'Талисманы'], tips: 'Взрывай блок привата.', details: 'Ищи с компасом.' },
+  'CUBE': { title: '🎲 Кубик', desc: 'Легендарный куб.', loot: ['Легендарные предметы'], tips: 'Беги первым.', details: 'Редкое событие.' }
 };
 
 const el = { 
   status: document.getElementById('status'), 
   list: document.getElementById('list'), 
   search: document.getElementById('search'), 
-  serverFilter: document.getElementById('serverFilter'), 
   refresh: document.getElementById('refresh'),
-  eventFilters: document.getElementById('eventFilters'),
-  modeFilters: document.getElementById('modeFilters'),
   wikiList: document.getElementById('wikiList')
 };
 
-let allData = {}, filterText = '', filterServer = '', filterEventType = 'all', filterMode = 'all';
+let allData = {}, filterText = '';
 
 function setStatus(text, isError = false) {
   el.status.textContent = text;
@@ -148,9 +51,7 @@ async function fetchWithFallback() {
     try {
       const res = await fetchWithTimeout(target, 5000);
       if (res.ok) return await res.json();
-    } catch (e) {
-      console.warn(`Источник ${i + 1} не ответил.`);
-    }
+    } catch (e) {}
   }
   throw new Error('Не удалось загрузить данные.');
 }
@@ -160,7 +61,6 @@ async function loadEvents() {
   el.refresh.disabled = true;
   try {
     allData = await fetchWithFallback();
-    updateServerFilter();
     render();
     const total = Object.values(allData).reduce((a, b) => a + b.length, 0);
     setStatus(`Обновлено: ${new Date().toLocaleTimeString()} · Ивентов: ${total}`);
@@ -171,26 +71,19 @@ async function loadEvents() {
   }
 }
 
-function updateServerFilter() {
-  const current = el.serverFilter.value;
-  const servers = Object.keys(allData).sort();
-  el.serverFilter.innerHTML = '<option value="">Все серверы</option>' + 
-    servers.map(s => `<option value="${s}">${s}</option>`).join('');
-  if (servers.includes(current)) el.serverFilter.value = current;
-}
-
 function getRareClass(rare) {
   if (!rare) return 'rare-common';
   const r = rare.toLowerCase();
-  if (r.includes('legend') || r.includes('ship_roskoshni') || r.includes('légend')) return 'rare-legendary';
+  if (r.includes('legend') || r.includes('roskoshni') || r.includes('légend')) return 'rare-legendary';
   if (r.includes('epic') || r.includes('mystic') || r.includes('эпик')) return 'rare-epic';
   if (r.includes('rare') || r.includes('redk') || r.includes('редк')) return 'rare-rare';
   return 'rare-common';
 }
 
 function getEventType(apiId, displayName) {
-  const id = (apiId || '').toLowerCase().trim();
-  const name = (displayName || '').toLowerCase().trim();
+  const id = String(apiId || '').toLowerCase();
+  const name = String(displayName || '').toLowerCase();
+
   if (id.includes('ship') || name.includes('корабл')) return 'SHIP';
   if (id.includes('cargo') || name.includes('груз')) return 'CARGO';
   if (id.includes('flower') || name.includes('цвет') || name.includes('полян')) return 'FLOWER';
@@ -200,16 +93,8 @@ function getEventType(apiId, displayName) {
   if (id.includes('typo') || name.includes('тыпо')) return 'TYPO';
   if (id.includes('treasure') || name.includes('сокровищ')) return 'TREASURE';
   if (id.includes('cube') || name.includes('куб')) return 'CUBE';
-  return null;
-}
 
-function getServerMode(serverName) {
-  const s = (serverName || '').toLowerCase();
-  if (s.includes('solo')) return 'solo';
-  if (s.includes('duo')) return 'duo';
-  if (s.includes('trio')) return 'trio';
-  if (s.includes('clan')) return 'clan';
-  return 'other';
+  return 'UNKNOWN';
 }
 
 function render() {
@@ -218,13 +103,10 @@ function render() {
   let shownServers = 0;
   
   for (const server of servers) {
-    if (filterServer && server !== filterServer) continue;
-    if (filterMode !== 'all' && getServerMode(server) !== filterMode) continue;
-    
+    // Фильтр только по тексту (если ввели в поиск)
     const events = (allData[server] || []).filter(ev => {
       const name = ev.metadata?.displayName || ev.id || '';
       if (filterText && !name.toLowerCase().includes(filterText)) return false;
-      if (filterEventType !== 'all' && getEventType(ev.id, name) !== filterEventType) return false;
       return true;
     });
     
@@ -257,7 +139,7 @@ function render() {
       details.style.display = 'none';
       
       const type = getEventType(ev.id, name);
-      const info = type ? LOOT_MAP[type] : null;
+      const info = LOOT_MAP[type];
       
       if (info) {
         let html = `<h4>${escapeHtml(info.title)}</h4><p>${escapeHtml(info.desc)}</p>`;
@@ -285,7 +167,7 @@ function render() {
   }
   
   if (shownServers === 0) {
-    el.list.innerHTML = '<div class="empty">Ивенты не найдены. Попробуй изменить фильтр.</div>';
+    el.list.innerHTML = `<div class="empty">По вашему запросу ничего не найдено.</div>`;
   }
 }
 
@@ -294,22 +176,9 @@ function renderWiki() {
   Object.values(LOOT_MAP).forEach(item => {
     const card = document.createElement('div');
     card.className = 'wiki-card';
-    
-    let html = `<h3>${escapeHtml(item.title)}</h3>`;
-    html += `<p>${escapeHtml(item.desc)}</p>`;
-    
-    html += `<h4>📜 Что можно получить (полный список):</h4>`;
-    html += `<ul>${item.loot.map(l => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`;
-    
-    if (item.details) {
-      html += `<h4>⚙️ Механика и детали:</h4>`;
-      html += `<p style="font-size: 13px; color: #999;">${escapeHtml(item.details)}</p>`;
-    }
-    
-    if (item.tips) {
-      html += `<div class="tips">💡 <b>Совет:</b> ${escapeHtml(item.tips)}</div>`;
-    }
-    
+    let html = `<h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.desc)}</p><h4>📜 Что можно получить:</h4><ul>${item.loot.map(l => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`;
+    if (item.details) html += `<h4>⚙️ Механика:</h4><p style="font-size: 13px; color: #999;">${escapeHtml(item.details)}</p>`;
+    if (item.tips) html += `<div class="tips">💡 <b>Совет:</b> ${escapeHtml(item.tips)}</div>`;
     card.innerHTML = html;
     el.wikiList.appendChild(card);
   });
@@ -319,36 +188,21 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// Вкладки
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = (e) => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    
     e.target.classList.add('active');
     document.getElementById('tab-' + e.target.dataset.tab).classList.add('active');
   };
 });
 
+// Кнопка обновления и поиск
 el.refresh.onclick = loadEvents;
 el.search.oninput = (e) => { filterText = e.target.value.trim().toLowerCase(); render(); };
-el.serverFilter.onchange = (e) => { filterServer = e.target.value; render(); };
 
-el.eventFilters.addEventListener('click', (e) => {
-  if (!e.target.classList.contains('filter-btn')) return;
-  el.eventFilters.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-  e.target.classList.add('active');
-  filterEventType = e.target.dataset.filter;
-  render();
-});
-
-el.modeFilters.addEventListener('click', (e) => {
-  if (!e.target.classList.contains('filter-btn')) return;
-  el.modeFilters.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-  e.target.classList.add('active');
-  filterMode = e.target.dataset.mode;
-  render();
-});
-
+// Запуск
 loadEvents();
 renderWiki();
 setInterval(loadEvents, 60000);
