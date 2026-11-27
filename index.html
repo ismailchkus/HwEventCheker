@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ивенты HolyWorld</title>
+  <title>HolyWorld Ивенты</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,34 +18,10 @@
 
     <!-- ВКЛАДКА: СЕРВЕРА -->
     <div id="tab-servers" class="tab-content active">
-      <div class="sub">Нажми на ивент, чтобы посмотреть редкость и возможный лут</div>
-
-      <div class="event-filters" id="modeFilters" style="margin-bottom: 8px;">
-        <button class="filter-btn mode-btn active" data-mode="all">Все режимы</button>
-        <button class="filter-btn mode-btn" data-mode="solo">👤 Соло</button>
-        <button class="filter-btn mode-btn" data-mode="duo">👥 Дуо</button>
-        <button class="filter-btn mode-btn" data-mode="trio">👨‍👩‍👦 Трио</button>
-        <button class="filter-btn mode-btn" data-mode="clan">🛡️ Клан</button>
-      </div>
-
-      <div class="event-filters" id="eventFilters">
-        <button class="filter-btn active" data-filter="all">Все ивенты</button>
-        <button class="filter-btn" data-filter="ship">🚢 Корабль</button>
-        <button class="filter-btn" data-filter="cargo">📦 Груз</button>
-        <button class="filter-btn" data-filter="container">🗃️ Контейнер</button>
-        <button class="filter-btn" data-filter="mine">⛏️ Шахта</button>
-        <button class="filter-btn" data-filter="package">📦 Посылка</button>
-        <button class="filter-btn" data-filter="typo">🧪 Тыпо</button>
-        <button class="filter-btn" data-filter="treasure">💰 Сокровищница</button>
-        <button class="filter-btn" data-filter="flower">🌸 Поляна</button>
-        <button class="filter-btn" data-filter="cube">🎲 Кубик</button>
-      </div>
+      <div class="sub">Все активные ивенты на текущий момент</div>
 
       <div class="controls">
         <input type="text" id="search" placeholder="Поиск по названию..." />
-        <select id="serverFilter">
-          <option value="">Все серверы</option>
-        </select>
         <button id="refresh">Обновить</button>
       </div>
 
