@@ -21,10 +21,12 @@ const el = {
   list: document.getElementById('list'), 
   search: document.getElementById('search'), 
   refresh: document.getElementById('refresh'),
-  wikiList: document.getElementById('wikiList')
+  wikiList: document.getElementById('wikiList'),
+  rangeFilters: document.getElementById('rangeFilters')
 };
 
-let allData = {}, filterText = '';
+let allData = {}, filterText = '', currentRange = 'all';
+let knownEvents = new Set(); // Хранилище уже известных ивентов
 
 function setStatus(text, isError = false) {
   el.status.textContent = text;
@@ -56,11 +58,47 @@ async function fetchWithFallback() {
   throw new Error('Не удалось загрузить данные.');
 }
 
+// Функция проверки новых ивентов
+function checkForNewEvents(newData) {
+  const currentEvents = new Set();
+  let newEventNames = [];
+
+  // Собираем все текущие ивенты
+  for (const server in newData) {
+    newData[server].forEach(ev => {
+      // Уникальный ключ: название сервера + уникальный ID ивента
+      const uniqueId = `${server}_${ev.instanceId}`;
+      currentEvents.add(uniqueId);
+
+      // Если такого ивента не было в прошлый раз — он новый
+      if (!knownEvents.has(uniqueId)) {
+        const name = ev.metadata?.displayName || ev.id || 'Ивент';
+        newEventNames.push(`${name} (${server})`);
+      }
+    });
+  }
+
+  // Обновляем список известных ивентов
+  knownEvents = currentEvents;
+
+  // Если есть новые ивенты, показываем пуш
+  if (newEventNames.length > 0 && Notification.permission === 'granted') {
+    new Notification('HolyWorld: Новый ивент!', {
+      body: newEventNames.join('\n'),
+      icon: 'https://wiki.holyworld.me/favicon.ico'
+    });
+    document.title = `(${newEventNames.length}) HolyWorld Ивенты`;
+    setTimeout(() => { document.title = 'HolyWorld Ивенты'; }, 5000);
+  }
+}
+
 async function loadEvents() {
   setStatus('Загрузка...');
   el.refresh.disabled = true;
   try {
-    allData = await fetchWithFallback();
+    const newData = await fetchWithFallback();
+    checkForNewEvents(newData); // Проверяем на новинки
+    allData = newData;
     render();
     const total = Object.values(allData).reduce((a, b) => a + b.length, 0);
     setStatus(`Обновлено: ${new Date().toLocaleTimeString()} · Ивентов: ${total}`);
@@ -97,13 +135,30 @@ function getEventType(apiId, displayName) {
   return 'UNKNOWN';
 }
 
+function isServerInRange(serverName, range) {
+  if (range === 'all') return true;
+  
+  const match = serverName.match(/_(\d+)$/);
+  if (!match) return false;
+
+  const serverNum = parseInt(match[1], 10);
+
+  if (range === '1-7') return serverNum >= 1 && serverNum <= 7;
+  if (range === '8-17') return serverNum >= 8 && serverNum <= 17;
+  if (range === '18-24') return serverNum >= 18 && serverNum <= 24;
+  if (range === '25-30') return serverNum >= 25 && serverNum <= 30;
+
+  return true;
+}
+
 function render() {
   el.list.innerHTML = '';
   const servers = Object.keys(allData).sort();
   let shownServers = 0;
   
   for (const server of servers) {
-    // Фильтр только по тексту (если ввели в поиск)
+    if (!isServerInRange(server, currentRange)) continue;
+
     const events = (allData[server] || []).filter(ev => {
       const name = ev.metadata?.displayName || ev.id || '';
       if (filterText && !name.toLowerCase().includes(filterText)) return false;
@@ -167,7 +222,7 @@ function render() {
   }
   
   if (shownServers === 0) {
-    el.list.innerHTML = `<div class="empty">По вашему запросу ничего не найдено.</div>`;
+    el.list.innerHTML = `<div class="empty">Ивентов в этом диапазоне сейчас нет.</div>`;
   }
 }
 
@@ -188,7 +243,6 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// Вкладки
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = (e) => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -198,11 +252,23 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   };
 });
 
-// Кнопка обновления и поиск
 el.refresh.onclick = loadEvents;
 el.search.oninput = (e) => { filterText = e.target.value.trim().toLowerCase(); render(); };
 
-// Запуск
+if (el.rangeFilters) {
+  el.rangeFilters.addEventListener('click', (e) => {
+    if (!e.target.classList.contains('filter-btn')) return;
+    el.rangeFilters.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    e.target.classList.add('active');
+    currentRange = e.target.dataset.range;
+    render();
+  });
+}
+
+if ("Notification" in window && Notification.permission === "default") {
+    Notification.requestPermission();
+}
+
 loadEvents();
 renderWiki();
 setInterval(loadEvents, 60000);
