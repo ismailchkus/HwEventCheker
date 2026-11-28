@@ -20,6 +20,15 @@
     <div id="tab-servers" class="tab-content active">
       <div class="sub">Все активные ивенты на текущий момент</div>
 
+      <!-- Фильтры по диапазонам анок -->
+      <div class="event-filters" id="rangeFilters" style="margin-bottom: 20px;">
+        <button class="filter-btn active" data-range="all">Все анки</button>
+        <button class="filter-btn" data-range="1-7">Анки 1-7</button>
+        <button class="filter-btn" data-range="8-17">Анки 8-17</button>
+        <button class="filter-btn" data-range="18-24">Анки 18-24</button>
+        <button class="filter-btn" data-range="25-30">Анки 25-30</button>
+      </div>
+
       <div class="controls">
         <input type="text" id="search" placeholder="Поиск по названию..." />
         <button id="refresh">Обновить</button>
