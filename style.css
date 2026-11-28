@@ -62,14 +62,6 @@ h1 {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #232833;
-}
-
-#modeFilters {
-  border-bottom: none;
-  padding-bottom: 0;
-  margin-bottom: 12px;
 }
 
 .filter-btn {
@@ -87,8 +79,6 @@ h1 {
 .filter-btn:hover { background: #222835; color: #fff; }
 .filter-btn.active { background: #ff9d00; color: #111; border-color: #ff9d00; font-weight: 600; }
 
-.mode-btn.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
-
 .controls {
   display: flex;
   gap: 10px;
@@ -96,7 +86,7 @@ h1 {
   margin-bottom: 18px;
 }
 
-input, select, button {
+input, button {
   padding: 10px 14px;
   border-radius: 8px;
   border: 1px solid #2a2f3a;
@@ -106,7 +96,7 @@ input, select, button {
   outline: none;
 }
 
-input:focus, select:focus { border-color: #ff9d00; }
+input:focus { border-color: #ff9d00; }
 
 #refresh {
   background: #ff9d00;
@@ -151,8 +141,6 @@ input:focus, select:focus { border-color: #ff9d00; }
   align-items: center;
   font-weight: 600;
   font-size: 15px;
-  cursor: pointer;
-  user-select: none;
 }
 
 .card-header .badge {
@@ -281,7 +269,7 @@ input:focus, select:focus { border-color: #ff9d00; }
   border-radius: 4px;
   font-size: 13px;
   color: #9cf;
-  margin-top: auto; /* прижимает к низу */
+  margin-top: auto;
 }
 
 .empty { color: #666; font-size: 14px; padding: 40px 0; text-align: center; grid-column: 1/-1; }
